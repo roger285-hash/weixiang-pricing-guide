@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>毛利 vs 加成 — 一輩子用得到的定價知識｜偉翔通運</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FFFEF9;
+    --paper: #FAF7F2;
+    --ink: #1C1A17;
+    --ink-soft: #4A463E;
+    --ink-mute: #7A746A;
+    --gold: #C9A961;
+    --gold-dark: #8B6F2A;
+    --gold-light: #FFF4D6;
+    --teal: #1D9E75;
+    --teal-bg: #E1F5EE;
+    --red: #A32D2D;
+    --red-bg: #FCEBEB;
+    --blue: #185FA5;
+    --blue-bg: #E6F1FB;
+    --line: rgba(28,26,23,0.12);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Noto Sans TC', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.75;
+    font-size: 16px;
+    padding: 0;
+  }
+
+  /* Header */
+  header {
+    background: var(--paper);
+    border-bottom: 3px solid var(--gold);
+    padding: 48px 0 36px;
+    text-align: center;
+  }
+  header .container { max-width: 880px; margin: 0 auto; padding: 0 28px; }
+  header .eyebrow {
+    font-size: 13px;
+    color: var(--gold-dark);
+    letter-spacing: 3px;
+    font-weight: 500;
+    margin-bottom: 12px;
+  }
+  header h1 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 38px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 14px;
+    letter-spacing: 1px;
+  }
+  header .sub {
+    font-size: 16px;
+    color: var(--ink-soft);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  header .meta {
+    margin-top: 22px;
+    font-size: 13px;
+    color: var(--ink-mute);
+  }
+
+  /* Layout */
+  main {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 48px 28px 80px;
+  }
+
+  /* TOC */
+  .toc {
+    background: var(--paper);
+    border-left: 3px solid var(--gold);
+    padding: 20px 24px;
+    margin-bottom: 48px;
+    border-radius: 0 8px 8px 0;
+  }
+  .toc h3 {
+    font-size: 14px;
+    color: var(--gold-dark);
+    font-weight: 500;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+  }
+  .toc ol { list-style: none; counter-reset: toc; }
+  .toc ol li {
+    counter-increment: toc;
+    padding: 4px 0;
+  }
+  .toc ol li::before {
+    content: counter(toc, decimal-leading-zero) ". ";
+    color: var(--gold-dark);
+    font-weight: 500;
+    margin-right: 6px;
+  }
+  .toc a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-size: 15px;
+  }
+  .toc a:hover { color: var(--gold-dark); }
+
+  /* Sections */
+  section { margin-bottom: 56px; scroll-margin-top: 20px; }
+  h2 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--gold);
+    display: inline-block;
+    padding-right: 40px;
+  }
+  h3 {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 28px 0 12px;
+  }
+  p { margin-bottom: 14px; color: var(--ink-soft); }
+  p strong { color: var(--ink); font-weight: 700; }
+
+  /* Definition Card */
+  .def-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin: 24px 0;
+  }
+  .def-card {
+    background: var(--paper);
+    border-radius: 10px;
+    padding: 24px;
+    border-top: 4px solid;
+  }
+  .def-card.markup { border-top-color: var(--red); }
+  .def-card.margin { border-top-color: var(--teal); }
+  .def-card h4 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .def-card.markup h4 { color: var(--red); }
+  .def-card.margin h4 { color: var(--teal); }
+  .def-card .eng {
+    font-size: 13px;
+    color: var(--ink-mute);
+    margin-bottom: 14px;
+    letter-spacing: 1px;
+  }
+  .def-card .formula {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    padding: 12px 16px;
+    border-radius: 6px;
+    text-align: center;
+    margin: 12px 0;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .def-card .example {
+    font-size: 14px;
+    color: var(--ink-soft);
+    padding: 8px 12px;
+    background: var(--bg);
+    border-radius: 6px;
+    margin-top: 8px;
+  }
+
+  /* Highlight box */
+  .highlight {
+    background: var(--gold-light);
+    border-left: 4px solid var(--gold);
+    padding: 18px 22px;
+    margin: 24px 0;
+    border-radius: 0 8px 8px 0;
+  }
+  .highlight strong { color: var(--gold-dark); }
+
+  .warning {
+    background: var(--red-bg);
+    border-left: 4px solid var(--red);
+    padding: 18px 22px;
+    margin: 24px 0;
+    border-radius: 0 8px 8px 0;
+  }
+  .warning strong { color: var(--red); }
+
+  .insight {
+    background: var(--teal-bg);
+    border-left: 4px solid var(--teal);
+    padding: 18px 22px;
+    margin: 24px 0;
+    border-radius: 0 8px 8px 0;
+  }
+  .insight strong { color: var(--teal); }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    background: var(--paper);
+    border-radius: 8px;
+    overflow: hidden;
+    font-size: 14px;
+  }
+  th {
+    background: var(--ink);
+    color: var(--bg);
+    padding: 12px 14px;
+    text-align: center;
+    font-weight: 500;
+    font-size: 13px;
+    letter-spacing: 1px;
+  }
+  td {
+    padding: 10px 14px;
+    border-top: 1px solid var(--line);
+    text-align: center;
+    color: var(--ink-soft);
+  }
+  td:first-child { font-weight: 500; color: var(--ink); }
+  tr.highlight-row { background: var(--gold-light); }
+  tr.highlight-row td { font-weight: 500; color: var(--ink); }
+  .formula-cell { font-family: 'Noto Sans TC', monospace; color: var(--ink-soft); }
+
+  /* Calculator */
+  .calc {
+    background: var(--paper);
+    border: 2px solid var(--gold);
+    border-radius: 12px;
+    padding: 28px;
+    margin: 28px 0;
+  }
+  .calc h3 {
+    color: var(--gold-dark);
+    margin-top: 0;
+    margin-bottom: 20px;
+  }
+  .calc-row {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 16px;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .calc-row label {
+    font-weight: 500;
+    color: var(--ink);
+    font-size: 15px;
+  }
+  .calc-row input {
+    padding: 10px 14px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    font-size: 16px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Noto Sans TC', sans-serif;
+  }
+  .calc-row input:focus {
+    outline: none;
+    border-color: var(--gold);
+  }
+  .calc-result {
+    margin-top: 22px;
+    padding-top: 22px;
+    border-top: 2px dashed var(--gold);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .result-box {
+    background: var(--bg);
+    padding: 16px;
+    border-radius: 8px;
+    text-align: center;
+  }
+  .result-box .label {
+    font-size: 13px;
+    color: var(--ink-mute);
+    margin-bottom: 6px;
+  }
+  .result-box .val {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .result-box.gold .val { color: var(--gold-dark); }
+  .result-box.teal .val { color: var(--teal); }
+  .result-box .sub { font-size: 13px; color: var(--ink-mute); margin-top: 4px; }
+
+  /* FAQ */
+  .faq {
+    background: var(--paper);
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin: 14px 0;
+  }
+  .faq .q {
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 8px;
+    font-size: 16px;
+  }
+  .faq .q::before {
+    content: "Q. ";
+    color: var(--gold-dark);
+    font-weight: 700;
+  }
+  .faq .a {
+    color: var(--ink-soft);
+    font-size: 15px;
+    padding-left: 24px;
+  }
+  .faq .a::before {
+    content: "A. ";
+    color: var(--teal);
+    font-weight: 700;
+    margin-left: -24px;
+    margin-right: 4px;
+  }
+
+  /* Footer */
+  footer {
+    background: var(--ink);
+    color: #B5B0A5;
+    padding: 32px 0;
+    text-align: center;
+    font-size: 13px;
+  }
+  footer .accent { color: var(--gold); font-weight: 500; }
+
+  /* Mobile */
+  @media (max-width: 720px) {
+    header h1 { font-size: 28px; }
+    .def-grid { grid-template-columns: 1fr; }
+    .calc-row { grid-template-columns: 1fr; }
+    .calc-result { grid-template-columns: 1fr; }
+    main { padding: 32px 20px 60px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="eyebrow">CORE BUSINESS LITERACY</div>
+    <h1>毛利 vs 加成</h1>
+    <p class="sub">一個概念差 16.5 元，一個月差 29 萬。<br>這份知識，比一張報價單還重要。</p>
+    <p class="meta">陳俊岳 ｜ 偉翔通運策略幕僚 ｜ 2026.06.18</p>
+  </div>
+</header>
+
+<main>
+
+<!-- TOC -->
+<nav class="toc">
+  <h3>本頁目錄</h3>
+  <ol>
+    <li><a href="#core">核心定義：兩個 25% 不一樣</a></li>
+    <li><a href="#formula">公式與算法</a></li>
+    <li><a href="#table">速算對照表</a></li>
+    <li><a href="#calc">互動試算器</a></li>
+    <li><a href="#reverse">反算技巧（看到報價反推毛利）</a></li>
+    <li><a href="#why">為什麼業界都用「毛利」？</a></li>
+    <li><a href="#wexiang">偉翔場景應用</a></li>
+    <li><a href="#faq">常見疑問</a></li>
+    <li><a href="#summary">三句話記住一輩子</a></li>
+  </ol>
+</nav>
+
+<!-- 1. 核心 -->
+<section id="core">
+  <h2>核心定義</h2>
+  <p>同樣是「25%」，<strong>加成 25%</strong> 跟 <strong>毛利 25%</strong> 算出來的售價不一樣。
+  差別在於——<strong>25% 是用什麼當分母</strong>。</p>
+
+  <div class="def-grid">
+    <div class="def-card markup">
+      <h4>加成（Markup）</h4>
+      <div class="eng">分母 = 成本</div>
+      <p style="font-size:14px; color:var(--ink-soft); margin-bottom:8px;">
+        「我成本 100 元，<strong>在成本上加 25%</strong>賣 125 元」</p>
+      <div class="formula">售價 = 成本 × (1 + 加成率)</div>
+      <div class="example">198 × 1.25 = <strong>247.5</strong> 元</div>
+    </div>
+
+    <div class="def-card margin">
+      <h4>毛利（Margin）</h4>
+      <div class="eng">分母 = 售價　← 業界標準</div>
+      <p style="font-size:14px; color:var(--ink-soft); margin-bottom:8px;">
+        「我賣 264 元，<strong>其中 25% 是我賺的</strong>」</p>
+      <div class="formula">售價 = 成本 ÷ (1 − 毛利率)</div>
+      <div class="example">198 ÷ 0.75 = <strong>264</strong> 元</div>
+    </div>
+  </div>
+
+  <div class="warning">
+    <strong>關鍵差異：</strong>同樣成本 198 元、同樣講「25%」——加成算法賣 247.5（賺 49.5），毛利算法賣 264（賺 66）。<strong>差 16.5 元／件</strong>。
+  </div>
+</section>
+
+<!-- 2. 公式 -->
+<section id="formula">
+  <h2>公式與算法</h2>
+
+  <h3>毛利率算法（業界標準）</h3>
+  <div class="def-card margin" style="border-top:none; border-left:4px solid var(--teal);">
+    <p style="margin-bottom:8px;"><strong>售價 = 成本 ÷ (1 − 毛利率)</strong></p>
+    <p style="font-size:14px; margin:0;">毛利率（%）= (售價 − 成本) ÷ <strong>售價</strong> × 100%</p>
+  </div>
+
+  <h3>加成率算法（餐飲、零售常見）</h3>
+  <div class="def-card markup" style="border-top:none; border-left:4px solid var(--red);">
+    <p style="margin-bottom:8px;"><strong>售價 = 成本 × (1 + 加成率)</strong></p>
+    <p style="font-size:14px; margin:0;">加成率（%）= (售價 − 成本) ÷ <strong>成本</strong> × 100%</p>
+  </div>
+
+  <div class="insight">
+    <strong>白話記法：</strong>「毛利」的「<strong>利</strong>」是公司賺到的——所以分母是<strong>售價（公司拿到的錢）</strong>。「加成」的「<strong>成</strong>」是成本——所以分母是<strong>成本</strong>。
+  </div>
+</section>
+
+<!-- 3. 速算表 -->
+<section id="table">
+  <h2>速算對照表</h2>
+  <p>以偉翔中型家具成本 <strong>NT$198/件</strong> 為例：</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:18%">毛利率</th>
+        <th style="width:32%">毛利算法</th>
+        <th style="width:25%">報價</th>
+        <th style="width:25%">每件賺</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>20%</td><td class="formula-cell">198 ÷ 0.80</td><td>NT$ 248</td><td>NT$ 50</td></tr>
+      <tr class="highlight-row"><td>25% ★</td><td class="formula-cell">198 ÷ 0.75</td><td>NT$ 264</td><td>NT$ 66</td></tr>
+      <tr><td>30%</td><td class="formula-cell">198 ÷ 0.70</td><td>NT$ 283</td><td>NT$ 85</td></tr>
+      <tr><td>35%</td><td class="formula-cell">198 ÷ 0.65</td><td>NT$ 305</td><td>NT$ 107</td></tr>
+      <tr><td>40%</td><td class="formula-cell">198 ÷ 0.60</td><td>NT$ 330</td><td>NT$ 132</td></tr>
+    </tbody>
+  </table>
+
+  <p style="font-size:14px; color:var(--ink-mute);">★ 標示為偉翔目前建議基準。</p>
+</section>
+
+<!-- 4. Calculator -->
+<section id="calc">
+  <h2>互動試算器</h2>
+  <p>輸入你的成本與目標毛利率，立刻算出報價：</p>
+
+  <div class="calc">
+    <h3>毛利報價計算機</h3>
+    <div class="calc-row">
+      <label for="cost">成本（NT$）</label>
+      <input type="number" id="cost" value="198" oninput="calc()">
+    </div>
+    <div class="calc-row">
+      <label for="margin">目標毛利率（%）</label>
+      <input type="number" id="margin" value="25" oninput="calc()">
+    </div>
+
+    <div class="calc-result">
+      <div class="result-box gold">
+        <div class="label">建議報價</div>
+        <div class="val" id="price">264</div>
+        <div class="sub">毛利算法</div>
+      </div>
+      <div class="result-box teal">
+        <div class="label">每件賺多少</div>
+        <div class="val" id="profit">66</div>
+        <div class="sub">售價 − 成本</div>
+      </div>
+    </div>
+
+    <div style="margin-top:20px; padding:14px; background:var(--bg); border-radius:6px; font-size:13px; color:var(--ink-mute);">
+      💡 對比：如果用「加成」算法（成本 × 1.25），報價只有 <strong id="markup-price" style="color:var(--red);">247.5</strong>，
+      少賺 <strong id="diff" style="color:var(--red);">16.5</strong> 元/件。
+    </div>
+  </div>
+</section>
+
+<!-- 5. 反算 -->
+<section id="reverse">
+  <h2>反算技巧</h2>
+  <p>實戰中常遇到的情境——<strong>對方先報數字，你要反推毛利率</strong>。</p>
+
+  <h3>情境一：客戶提議的報價</h3>
+  <div class="faq">
+    <p class="q">客戶說「報我 NT$300 就好」，我們成本 198，這樣毛利幾%？</p>
+    <p class="a">(300 − 198) ÷ 300 = 0.34 → <strong>毛利率 34%</strong></p>
+  </div>
+
+  <h3>情境二：對手的報價</h3>
+  <div class="faq">
+    <p class="q">同業報 NT$220 在搶單，他毛利幾%？</p>
+    <p class="a">(220 − 198) ÷ 220 = 0.10 → <strong>毛利率 10%</strong>，可能在低價搶量。</p>
+  </div>
+
+  <h3>情境三：賺多少反推毛利率</h3>
+  <div class="faq">
+    <p class="q">每件賺 66 元，售價 264，毛利幾%？</p>
+    <p class="a">66 ÷ 264 = 0.25 → <strong>毛利率 25%</strong>（「賺多少 ÷ 售價」永遠等於毛利率）</p>
+  </div>
+</section>
+
+<!-- 6. Why margin -->
+<section id="why">
+  <h2>為什麼業界都用「毛利」？</h2>
+
+  <p>三個原因，缺一不可：</p>
+
+  <h3>① 財務報表的通用語言</h3>
+  <p>所有公司的損益表，「毛利率」永遠是 <strong>(營收 − 成本) ÷ 營收</strong>。分母統一是售價，跨產業才能比較。</p>
+
+  <h3>② 投資人、銀行都看毛利率</h3>
+  <p>銀行授信、評估投資價值，看的都是毛利率。一家公司毛利率 20% 跟 40%，背後的議價能力、產品差異化完全不同。</p>
+
+  <h3>③ 跨產業可比</h3>
+  <p>不同產業的成本結構天差地遠。用「售價當分母」才能比較——畢竟客戶最終付的錢是售價。</p>
+
+  <div class="highlight">
+    <strong>實務提醒：</strong>當董事長、奕迪、Kiki、銀行經理、會計師問「這個案子毛利幾成？」——他們腦袋裡都是「毛利算法」。<strong>絕對不要用「成本 × 1.25」回答</strong>。
+  </div>
+</section>
+
+<!-- 7. 偉翔場景 -->
+<section id="wexiang">
+  <h2>偉翔場景應用</h2>
+
+  <h3>場景 1：圓通中型家具報價</h3>
+  <p>成本基準 198 元/件。董事長／奕迪定毛利目標 25%——</p>
+  <p>✅ 正確：198 ÷ 0.75 = <strong>264 元</strong> 報給賢哥</p>
+  <p>❌ 錯誤：198 × 1.25 = 247.5 元（這只有 20% 毛利，不是 25%）</p>
+
+  <h3>場景 2：跟王董口頭匯報</h3>
+  <p>王董問：「我們這個案子毛利抓幾成？」</p>
+  <p>✅ 「<strong>毛利 25%</strong>，成本 198，報價 264，每件賺 66。」（業界語言）</p>
+  <p>❌ 「成本上加 25%。」（會被理解成毛利 25%，但實際只有 20%）</p>
+
+  <h3>場景 3：每月差多少錢？</h3>
+  <div class="warning">
+    <p style="margin:0;"><strong>用錯算法的代價：</strong></p>
+    <p style="margin:8px 0 0; font-size:14px;">
+      每件少報 16.5 元 × 一天 800 件 = <strong>13,200 元/天</strong><br>
+      一個月 22 個工作天 = <strong>290,400 元/月</strong><br>
+      一年 12 個月 = <strong>348 萬元/年</strong>
+    </p>
+  </div>
+</section>
+
+<!-- 8. FAQ -->
+<section id="faq">
+  <h2>常見疑問</h2>
+
+  <div class="faq">
+    <p class="q">為什麼餐飲業講「加成 3 倍」，物流業講「毛利幾%」？</p>
+    <p class="a">餐飲業習慣口頭算「成本 50 元賣 150 元，加 3 倍」（其實是 200% 加成，毛利率 66.7%）。物流業、製造業、上市公司一律用「毛利率」，因為要做財報、要比較同業。</p>
+  </div>
+
+  <div class="faq">
+    <p class="q">「淨利」跟「毛利」差在哪？</p>
+    <p class="a">毛利 = 售價 − 直接成本（運輸、人工、原料）。<br>淨利 = 毛利 − 管銷費用 − 折舊 − 利息 − 稅。<br>毛利是「業務的賺錢能力」，淨利是「公司真正落袋的錢」。</p>
+  </div>
+
+  <div class="faq">
+    <p class="q">毛利率越高越好嗎？</p>
+    <p class="a">不一定。毛利率高但量少，營業額還是不夠付管銷。實務上要看「毛利率 × 出貨量 ＝ 毛利總額」，毛利總額才是真正養公司的錢。物流業常見毛利率落在 15~30%，靠「量」撐起總獲利。</p>
+  </div>
+
+  <div class="faq">
+    <p class="q">客戶殺價時怎麼用這個邏輯反擊？</p>
+    <p class="a">把成本攤開給對方看：「我這趟成本就 198，您報我 220，毛利只剩 10%，扣掉異常處理、油價波動、行政成本，根本是做白工。」——讓對方看到分母結構，比硬殺價有說服力。</p>
+  </div>
+</section>
+
+<!-- 9. Summary -->
+<section id="summary">
+  <h2>三句話記住一輩子</h2>
+
+  <div class="highlight" style="font-size:17px; line-height:2;">
+    <p style="margin:0;"><strong>① 看到「毛利」就用除的：</strong>售價 = 成本 ÷ (1 − 毛利率)</p>
+    <p style="margin:8px 0 0;"><strong>② 看到「加成」才用乘的：</strong>售價 = 成本 × (1 + 加成率)</p>
+    <p style="margin:8px 0 0;"><strong>③ 業界、財報、董事長腦袋裡的「毛利」永遠是「除」的那個。</strong></p>
+  </div>
+
+  <p style="text-align:center; margin-top:32px; font-family:'Noto Serif TC',serif; font-size:18px; color:var(--gold-dark); font-style:italic;">
+    「我是陳家長孫，穩住，一步一步來。」
+  </p>
+</section>
+
+</main>
+
+<footer>
+  <p>偉翔通運 ｜ 策略幕僚知識庫 ｜ <span class="accent">陳俊岳</span> Roger Chen</p>
+  <p style="margin-top:8px; opacity:0.7;">最後更新：2026.06.18</p>
+</footer>
+
+<script>
+function calc() {
+  const cost = parseFloat(document.getElementById('cost').value) || 0;
+  const margin = parseFloat(document.getElementById('margin').value) || 0;
+
+  if (margin >= 100) {
+    document.getElementById('price').textContent = '∞';
+    document.getElementById('profit').textContent = '—';
+    return;
+  }
+
+  const price = cost / (1 - margin / 100);
+  const profit = price - cost;
+  const markupPrice = cost * 1.25;
+  const diff = price - markupPrice;
+
+  document.getElementById('price').textContent = price.toFixed(1);
+  document.getElementById('profit').textContent = profit.toFixed(1);
+  document.getElementById('markup-price').textContent = markupPrice.toFixed(1);
+  document.getElementById('diff').textContent = diff.toFixed(1);
+}
+calc();
+</script>
+
+</body>
+</html>
